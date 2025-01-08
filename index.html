@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funnel Forensics Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Funnel Forensics Lab</h1>
+    <p>Generate synthetic product traffic and diagnose where growth is leaking.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Growth Inputs</h2>
+      <label>Sessions / day
+        <input id="sessions" type="number" value="12000" min="500" step="500" />
+      </label>
+      <label>Ad quality
+        <input id="adQuality" type="range" min="20" max="100" value="74" />
+      </label>
+      <label>Onboarding friction
+        <input id="friction" type="range" min="0" max="100" value="38" />
+      </label>
+      <label>Checkout complexity
+        <input id="checkout" type="range" min="0" max="100" value="42" />
+      </label>
+      <div class="actions">
+        <button id="simulate">Simulate Day</button>
+        <button id="simulateWeek">Simulate 7 Days</button>
+        <button id="reset">Reset</button>
+      </div>
+      <article class="kpis">
+        <p>CAC: <strong id="cac">$0</strong></p>
+        <p>LTV: <strong id="ltv">$0</strong></p>
+        <p>LTV/CAC: <strong id="ratio">0</strong></p>
+      </article>
+    </section>
+
+    <section class="panel funnel">
+      <h2>Conversion Funnel</h2>
+      <div id="bars"></div>
+      <canvas id="trend" width="740" height="260"></canvas>
+    </section>
+
+    <section class="panel cohorts">
+      <h2>Cohort Retention Heatmap</h2>
+      <div id="heatmap"></div>
+      <h3>Insights</h3>
+      <ul id="insights"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
